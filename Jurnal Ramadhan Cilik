@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal Ramadhan Cilik</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    .title-font { font-family: 'Bubblegum Sans', cursive; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes slide-up {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    .twinkle { animation: twinkle 2s ease-in-out infinite; }
+    .bounce-in { animation: bounce-in 0.5s ease-out forwards; }
+    .slide-up { animation: slide-up 0.4s ease-out forwards; }
+    
+    .star {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #FFD700;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+    
+    .activity-card {
+      transition: all 0.3s ease;
+    }
+    
+    .activity-card:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+    
+    .activity-card.completed {
+      background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+      border-color: #28a745;
+    }
+    
+    .checkbox-custom {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #9333ea;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .checkbox-custom.checked {
+      background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%);
+      border-color: #9333ea;
+    }
+    
+    .progress-fill {
+      transition: width 0.5s ease-out;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(147, 51, 234, 0.4);
+    }
+    
+    .mosque-bg {
+      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+    }
+    
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50px;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app" class="min-h-full w-full"><!-- Login Screen -->
+   <div id="login-screen" class="min-h-full w-full mosque-bg relative overflow-hidden"><!-- Decorative Elements -->
+    <div class="absolute inset-0 pointer-events-none">
+     <div class="star twinkle" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+     <div class="star twinkle" style="top: 15%; left: 80%; animation-delay: 0.3s;"></div>
+     <div class="star twinkle" style="top: 25%; left: 45%; animation-delay: 0.6s;"></div>
+     <div class="star twinkle" style="top: 8%; left: 60%; animation-delay: 0.9s;"></div>
+     <div class="star twinkle" style="top: 20%; left: 25%; animation-delay: 1.2s;"></div>
+     <div class="star twinkle" style="top: 12%; left: 90%; animation-delay: 0.4s;"></div>
+     <div class="cloud" style="top: 30%; left: -5%; width: 100px; height: 40px;"></div>
+     <div class="cloud" style="top: 20%; right: -3%; width: 80px; height: 35px;"></div>
+    </div><!-- Moon -->
+    <div class="absolute top-8 right-8 w-20 h-20 bg-yellow-200 rounded-full shadow-lg float-animation" style="box-shadow: 0 0 40px rgba(253, 224, 71, 0.6);">
+     <div class="absolute top-2 right-2 w-16 h-16 bg-gradient-to-br from-yellow-100 to-yellow-300 rounded-full"></div>
+    </div><!-- Mosque Silhouette -->
+    <div class="absolute bottom-0 left-0 right-0 h-40">
+     <svg viewbox="0 0 400 100" class="w-full h-full" preserveaspectratio="none"><path d="M0,100 L0,60 Q20,60 20,50 Q20,30 40,30 Q60,30 60,50 Q60,60 80,60 L80,40 Q100,40 100,25 Q100,10 120,10 Q140,10 140,25 Q140,40 160,40 L160,60 Q180,60 180,50 Q180,30 200,30 Q220,30 220,50 Q220,60 240,60 L240,100 Z" fill="#0f172a" /> <path d="M240,100 L240,55 Q260,55 260,45 Q260,25 280,25 Q300,25 300,45 Q300,55 320,55 L320,35 Q340,35 340,20 Q340,5 360,5 Q380,5 380,20 Q380,35 400,35 L400,100 Z" fill="#0f172a" />
+     </svg>
+    </div><!-- Login Form -->
+    <div class="relative z-10 flex flex-col items-center justify-center min-h-full px-4 py-12">
+     <div class="text-center mb-8 bounce-in">
+      <div class="text-6xl mb-4">
+       🌙
+      </div>
+      <h1 id="app-title" class="title-font text-4xl md:text-5xl text-yellow-300 drop-shadow-lg mb-2">Jurnal Ramadhan Cilik</h1>
+      <p id="welcome-msg" class="text-white/80 text-lg">Selamat datang di Jurnal Ramadhan!</p>
+     </div>
+     <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-8 w-full max-w-md shadow-2xl slide-up" style="animation-delay: 0.2s;">
+      <div class="text-center mb-6">
+       <div class="text-5xl mb-3">
+        👋
+       </div>
+       <h2 class="text-2xl font-bold text-purple-700">Halo, Sobat Muslim!</h2>
+       <p class="text-gray-600 mt-2">Masukkan namamu untuk mulai mencatat kegiatan Ramadhan</p>
+      </div>
+      <form id="login-form" class="space-y-4">
+       <div><label for="student-name" class="block text-sm font-semibold text-gray-700 mb-2"> 📝 Nama Lengkap </label> <input type="text" id="student-name" placeholder="Contoh: Ahmad Fajar" class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-lg transition-all" required>
+       </div><button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg shadow-lg"> 🚀 Mulai Petualangan! </button>
+      </form>
+     </div>
+     <p class="text-white/60 text-sm mt-6 text-center">✨ Kumpulkan bintang dengan menyelesaikan kegiatan Ramadhan!</p>
+    </div>
+   </div><!-- Main Dashboard -->
+   <div id="dashboard-screen" class="min-h-full w-full hidden" style="background: linear-gradient(180deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%);"><!-- Header -->
+    <header class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-4 shadow-lg sticky top-0 z-20">
+     <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="text-3xl">
+        🌙
+       </div>
+       <div>
+        <h1 class="title-font text-xl md:text-2xl">Jurnal Ramadhan</h1>
+        <p id="current-date" class="text-purple-200 text-sm"></p>
+       </div>
+      </div>
+      <div class="flex items-center gap-3">
+       <div class="bg-white/20 rounded-full px-4 py-2 flex items-center gap-2"><span class="text-xl">⭐</span> <span id="total-stars" class="font-bold text-lg">0</span>
+       </div><button id="logout-btn" class="bg-white/20 hover:bg-white/30 rounded-full p-2 transition-all" title="Keluar">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg></button>
+      </div>
+     </div>
+    </header><!-- Welcome Banner -->
+    <div class="max-w-4xl mx-auto px-4 py-6">
+     <div class="bg-white rounded-2xl p-6 shadow-xl mb-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 text-8xl opacity-20">
+       🌟
+      </div>
+      <div class="relative z-10">
+       <h2 class="text-2xl font-bold text-purple-700 mb-1">Assalamu'alaikum, <span id="user-name-display" class="text-indigo-600"></span>! 👋</h2>
+       <p class="text-gray-600">Yuk, semangat beribadah hari ini!</p>
+      </div><!-- Progress Bar -->
+      <div class="mt-4">
+       <div class="flex justify-between text-sm text-gray-600 mb-2"><span>Progress Hari Ini</span> <span id="progress-text">0/8 Kegiatan</span>
+       </div>
+       <div class="h-4 bg-gray-200 rounded-full overflow-hidden">
+        <div id="progress-bar" class="progress-fill h-full bg-gradient-to-r from-green-400 to-emerald-500 rounded-full" style="width: 0%"></div>
+       </div>
+      </div>
+     </div><!-- Activities Grid -->
+     <h3 class="text-xl font-bold text-purple-800 mb-4 flex items-center gap-2"><span>📋</span> Kegiatan Ramadhan Hari Ini</h3>
+     <div id="activities-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-8"><!-- Activities will be rendered here -->
+     </div><!-- Motivational Footer -->
+     <div class="text-center py-8">
+      <div class="inline-block bg-white/80 rounded-2xl px-6 py-4 shadow-lg">
+       <p class="text-purple-700 font-semibold">💪 Terus semangat! Setiap kebaikan akan mendapat pahala berlipat ganda di bulan Ramadhan!</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Success Modal -->
+   <div id="success-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-3xl p-8 max-w-sm mx-4 text-center transform scale-0 transition-transform duration-300" id="modal-content">
+     <div class="text-7xl mb-4 bounce-in">
+      🎉
+     </div>
+     <h3 class="text-2xl font-bold text-purple-700 mb-2">Masya Allah!</h3>
+     <p class="text-gray-600 mb-4">Kamu dapat <span class="text-yellow-500 font-bold">⭐ 1 Bintang</span>!</p><button id="close-modal" class="btn-primary px-6 py-3 rounded-xl text-white font-bold"> Lanjutkan! 🚀 </button>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Activities data - reference content
+    const activities = [
+      { id: 'sahur', emoji: '🍚', title: 'Makan Sahur', description: 'Bangun pagi dan makan sahur bersama keluarga', color: 'from-orange-400 to-amber-500' },
+      { id: 'subuh', emoji: '🌅', title: 'Sholat Subuh', description: 'Sholat Subuh tepat waktu', color: 'from-blue-400 to-cyan-500' },
+      { id: 'tadarus', emoji: '📖', title: 'Tadarus Al-Quran', description: 'Membaca Al-Quran minimal 1 halaman', color: 'from-emerald-400 to-green-500' },
+      { id: 'dzuhur', emoji: '☀️', title: 'Sholat Dzuhur', description: 'Sholat Dzuhur tepat waktu', color: 'from-yellow-400 to-orange-500' },
+      { id: 'ashar', emoji: '🌤️', title: 'Sholat Ashar', description: 'Sholat Ashar tepat waktu', color: 'from-amber-400 to-yellow-500' },
+      { id: 'sedekah', emoji: '💝', title: 'Berbagi/Sedekah', description: 'Membantu atau berbagi dengan orang lain', color: 'from-pink-400 to-rose-500' },
+      { id: 'maghrib', emoji: '🌙', title: 'Sholat Maghrib & Berbuka', description: 'Berbuka puasa dan sholat Maghrib', color: 'from-purple-400 to-indigo-500' },
+      { id: 'isya', emoji: '🌟', title: 'Sholat Isya & Tarawih', description: 'Sholat Isya dilanjutkan Tarawih', color: 'from-indigo-400 to-purple-500' }
+    ];
+
+    // App State
+    let currentUser = '';
+    let todayDate = '';
+    let userActivities = [];
+    let isLoading = false;
+
+    // Default config
+    const defaultConfig = {
+      app_title: 'Jurnal Ramadhan Cilik',
+      welcome_message: 'Selamat datang di Jurnal Ramadhan!',
+      background_color: '#fef3c7',
+      primary_color: '#9333ea',
+      text_color: '#1f2937',
+      accent_color: '#fbbf24',
+      card_color: '#ffffff'
+    };
+
+    // Format date
+    function formatDate(date) {
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      return date.toLocaleDateString('id-ID', options);
+    }
+
+    function getDateKey(date) {
+      return date.toISOString().split('T')[0];
+    }
+
+    // Render activities
+    function renderActivities() {
+      const container = document.getElementById('activities-container');
+      
+      container.innerHTML = activities.map((activity, index) => {
+        const isCompleted = userActivities.some(
+          a => a.activity_id === activity.id && 
+               a.date === todayDate && 
+               a.student_name === currentUser &&
+               a.completed
+        );
+        
+        return `
+          <div class="activity-card bg-white rounded-2xl p-4 shadow-lg border-2 ${isCompleted ? 'completed border-green-400' : 'border-transparent'} slide-up" 
+               style="animation-delay: ${index * 0.1}s"
+               data-activity-id="${activity.id}">
+            <div class="flex items-start gap-4">
+              <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${activity.color} flex items-center justify-center text-3xl shadow-md flex-shrink-0">
+                ${activity.emoji}
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-bold text-gray-800 text-lg">${activity.title}</h4>
+                <p class="text-gray-500 text-sm mt-1">${activity.description}</p>
+              </div>
+              <button 
+                class="checkbox-custom flex-shrink-0 ${isCompleted ? 'checked' : ''}"
+                onclick="toggleActivity('${activity.id}')"
+                ${isLoading ? 'disabled' : ''}
+              >
+                ${isCompleted ? '<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      updateProgress();
+    }
+
+    // Update progress
+    function updateProgress() {
+      const completedCount = userActivities.filter(
+        a => a.date === todayDate && 
+             a.student_name === currentUser &&
+             a.completed
+      ).length;
+      
+      const totalStars = userActivities.filter(
+        a => a.student_name === currentUser && a.completed
+      ).length;
+      
+      const progressPercent = (completedCount / activities.length) * 100;
+      
+      document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+      document.getElementById('progress-text').textContent = `${completedCount}/${activities.length} Kegiatan`;
+      document.getElementById('total-stars').textContent = totalStars;
+    }
+
+    // Toggle activity
+    async function toggleActivity(activityId) {
+      if (isLoading) return;
+      
+      const existingActivity = userActivities.find(
+        a => a.activity_id === activityId && 
+             a.date === todayDate && 
+             a.student_name === currentUser
+      );
+      
+      isLoading = true;
+      
+      if (existingActivity) {
+        // Toggle completion
+        const updatedActivity = { ...existingActivity, completed: !existingActivity.completed };
+        const result = await window.dataSdk.update(updatedActivity);
+        
+        if (result.isOk) {
+          if (!existingActivity.completed) {
+            showSuccessModal();
+          }
+        }
+      } else {
+        // Check limit
+        if (userActivities.length >= 999) {
+          showMessage('Batas penyimpanan tercapai. Hapus beberapa data lama.');
+          isLoading = false;
+          return;
+        }
+        
+        // Create new
+        const newActivity = {
+          student_name: currentUser,
+          date: todayDate,
+          activity_id: activityId,
+          completed: true,
+          notes: ''
+        };
+        
+        const result = await window.dataSdk.create(newActivity);
+        
+        if (result.isOk) {
+          showSuccessModal();
+        }
+      }
+      
+      isLoading = false;
+    }
+
+    // Show success modal
+    function showSuccessModal() {
+      const modal = document.getElementById('success-modal');
+      const content = document.getElementById('modal-content');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        content.style.transform = 'scale(1)';
+      }, 50);
+    }
+
+    // Hide success modal
+    function hideSuccessModal() {
+      const modal = document.getElementById('success-modal');
+      const content = document.getElementById('modal-content');
+      content.style.transform = 'scale(0)';
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+
+    // Show inline message
+    function showMessage(msg) {
+      const container = document.getElementById('activities-container');
+      const msgEl = document.createElement('div');
+      msgEl.className = 'fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-6 py-3 rounded-xl shadow-lg z-50';
+      msgEl.textContent = msg;
+      document.body.appendChild(msgEl);
+      setTimeout(() => msgEl.remove(), 3000);
+    }
+
+    // Show dashboard
+    function showDashboard() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('dashboard-screen').classList.remove('hidden');
+      document.getElementById('user-name-display').textContent = currentUser;
+      document.getElementById('current-date').textContent = formatDate(new Date());
+      renderActivities();
+    }
+
+    // Show login
+    function showLogin() {
+      document.getElementById('dashboard-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      currentUser = '';
+      localStorage.removeItem('ramadhan_user');
+    }
+
+    // Data handler
+    const dataHandler = {
+      onDataChanged(data) {
+        userActivities = data;
+        if (currentUser) {
+          renderActivities();
+        }
+      }
+    };
+
+    // Config change handler
+    async function onConfigChange(config) {
+      const appTitle = config.app_title || defaultConfig.app_title;
+      const welcomeMsg = config.welcome_message || defaultConfig.welcome_message;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const cardColor = config.card_color || defaultConfig.card_color;
+      
+      // Update text content
+      const titleEl = document.getElementById('app-title');
+      if (titleEl) titleEl.textContent = appTitle;
+      
+      const welcomeEl = document.getElementById('welcome-msg');
+      if (welcomeEl) welcomeEl.textContent = welcomeMsg;
+      
+      // Update colors
+      document.querySelectorAll('.btn-primary').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${primaryColor}dd 100%)`;
+      });
+      
+      document.querySelectorAll('.checkbox-custom').forEach(el => {
+        el.style.borderColor = primaryColor;
+        if (el.classList.contains('checked')) {
+          el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${primaryColor}dd 100%)`;
+        }
+      });
+    }
+
+    // Map to capabilities
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.card_color || defaultConfig.card_color,
+            set: (value) => { config.card_color = value; window.elementSdk.setConfig({ card_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    // Map to edit panel values
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['app_title', config.app_title || defaultConfig.app_title],
+        ['welcome_message', config.welcome_message || defaultConfig.welcome_message]
+      ]);
+    }
+
+    // Initialize
+    async function init() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+      
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+      
+      // Set today's date
+      todayDate = getDateKey(new Date());
+      
+      // Check for saved user
+      const savedUser = localStorage.getItem('ramadhan_user');
+      if (savedUser) {
+        currentUser = savedUser;
+        showDashboard();
+      }
+      
+      // Login form handler
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('student-name');
+        const name = nameInput.value.trim();
+        
+        if (name) {
+          currentUser = name;
+          localStorage.setItem('ramadhan_user', name);
+          showDashboard();
+        }
+      });
+      
+      // Logout handler
+      document.getElementById('logout-btn').addEventListener('click', showLogin);
+      
+      // Close modal handler
+      document.getElementById('close-modal').addEventListener('click', hideSuccessModal);
+      document.getElementById('success-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'success-modal') {
+          hideSuccessModal();
+        }
+      });
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cfd4db401c05d0f',t:'MTc3MTQxNTM5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
